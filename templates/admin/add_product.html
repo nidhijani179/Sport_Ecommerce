@@ -1,0 +1,349 @@
+{% extends "base.html" %}
+
+{% block title %}Add Product - Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-5 pt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2">
+            <div class="admin-sidebar">
+                <div class="sidebar-header p-3">
+                    <h5 class="text-white">
+                        <i class="fas fa-cog me-2"></i>
+                        Admin Panel
+                    </h5>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+                        <i class="fas fa-tachometer-alt me-2"></i>
+                        Dashboard
+                    </a>
+                    <a class="nav-link active" href="{{ url_for('admin_products') }}">
+                        <i class="fas fa-box me-2"></i>
+                        Products
+                    </a>
+                    <a class="nav-link" href="{{ url_for('admin_orders') }}">
+                        <i class="fas fa-shopping-cart me-2"></i>
+                        Orders
+                    </a>
+                    <hr class="my-3">
+                    <a class="nav-link" href="{{ url_for('home') }}">
+                        <i class="fas fa-home me-2"></i>
+                        Back to Store
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10">
+            <div class="admin-content p-4">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="fw-bold">Add New Product</h2>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+                                <li class="breadcrumb-item"><a href="{{ url_for('admin_products') }}">Products</a></li>
+                                <li class="breadcrumb-item active">Add Product</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <a href="{{ url_for('admin_products') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Back to Products
+                    </a>
+                </div>
+
+                <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                    <div class="row">
+                        <!-- Product Information -->
+                        <div class="col-lg-8">
+                            <div class="admin-card mb-4">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        Product Information
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Product Name *</label>
+                                        <input type="text" class="form-control" id="name" name="name" required
+                                               placeholder="Enter product name">
+                                        <div class="invalid-feedback">
+                                            Please provide a product name.
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="category" class="form-label">Category *</label>
+                                            <select class="form-select" id="category" name="category" required>
+                                                <option value="">Select Category</option>
+                                                <option value="aquatic">Aquatic Sports</option>
+                                                <option value="boxing">Boxing</option>
+                                                <option value="taekwondo">Taekwondo</option>
+                                                <option value="badminton">Badminton</option>
+                                                <option value="tennis">Tennis</option>
+                                                <option value="table-tennis">Table Tennis</option>
+                                                <option value="fencing">Fencing</option>
+                                                <option value="cricket">Cricket</option>
+                                                <option value="football">Football</option>
+                                                <option value="basketball">Basketball</option>
+                                                <option value="running">Running</option>
+                                                <option value="gym">Gym & Fitness</option>
+                                            </select>
+                                            <div class="invalid-feedback">
+                                                Please select a category.
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="price" class="form-label">Price ($) *</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">$</span>
+                                                <input type="number" class="form-control" id="price" name="price" 
+                                                       step="0.01" min="0" required placeholder="0.00">
+                                                <div class="invalid-feedback">
+                                                    Please provide a valid price.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="description" class="form-label">Description</label>
+                                        <textarea class="form-control" id="description" name="description" rows="4"
+                                                  placeholder="Enter product description"></textarea>
+                                        <div class="form-text">Provide a detailed description of the product.</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="stock" class="form-label">Stock Quantity *</label>
+                                        <input type="number" class="form-control" id="stock" name="stock" 
+                                               min="0" required placeholder="0">
+                                        <div class="invalid-feedback">
+                                            Please provide stock quantity.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Product Images -->
+                            <div class="admin-card mb-4">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-images me-2"></i>
+                                        Product Images
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="image" class="form-label">Main Product Image</label>
+                                        <input type="file" class="form-control" id="image" name="image" 
+                                               accept="image/*" onchange="previewImage(this)">
+                                        <div class="form-text">Upload a high-quality image (JPG, PNG, WebP). Recommended size: 800x800px</div>
+                                    </div>
+
+                                    <!-- Image Preview -->
+                                    <div id="imagePreview" class="mt-3" style="display: none;">
+                                        <h6>Preview:</h6>
+                                        <img id="previewImg" class="img-thumbnail" style="max-width: 200px; max-height: 200px;">
+                                    </div>
+
+                                    <!-- Additional Images (Future Enhancement) -->
+                                    <div class="mt-4">
+                                        <h6>Additional Images (Coming Soon)</h6>
+                                        <div class="border-2 border-dashed border-secondary rounded p-4 text-center text-muted">
+                                            <i class="fas fa-plus fa-2x mb-2"></i>
+                                            <p class="mb-0">Multiple image upload will be available in future updates</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div class="col-lg-4">
+                            <!-- Product Status -->
+                            <div class="admin-card mb-4">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-toggle-on me-2"></i>
+                                        Product Status
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-check form-switch mb-3">
+                                        <input class="form-check-input" type="checkbox" id="isActive" name="isActive" checked>
+                                        <label class="form-check-label" for="isActive">
+                                            Active Product
+                                        </label>
+                                        <div class="form-text">Inactive products won't be visible to customers</div>
+                                    </div>
+
+                                    <div class="form-check form-switch mb-3">
+                                        <input class="form-check-input" type="checkbox" id="isFeatured" name="isFeatured">
+                                        <label class="form-check-label" for="isFeatured">
+                                            Featured Product
+                                        </label>
+                                        <div class="form-text">Featured products appear on homepage</div>
+                                    </div>
+
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="allowBackorder" name="allowBackorder">
+                                        <label class="form-check-label" for="allowBackorder">
+                                            Allow Backorders
+                                        </label>
+                                        <div class="form-text">Allow orders when out of stock</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SEO Settings -->
+                            <div class="admin-card mb-4">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-search me-2"></i>
+                                        SEO Settings
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="metaTitle" class="form-label">Meta Title</label>
+                                        <input type="text" class="form-control" id="metaTitle" name="metaTitle"
+                                               placeholder="SEO title for search engines">
+                                        <div class="form-text">Recommended: 50-60 characters</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="metaDescription" class="form-label">Meta Description</label>
+                                        <textarea class="form-control" id="metaDescription" name="metaDescription" rows="3"
+                                                  placeholder="SEO description for search engines"></textarea>
+                                        <div class="form-text">Recommended: 150-160 characters</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="tags" class="form-label">Tags</label>
+                                        <input type="text" class="form-control" id="tags" name="tags"
+                                               placeholder="sports, equipment, fitness">
+                                        <div class="form-text">Separate tags with commas</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Actions -->
+                            <div class="admin-card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-bolt me-2"></i>
+                                        Actions
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <button type="submit" class="btn btn-success btn-lg w-100 mb-3">
+                                        <i class="fas fa-save me-2"></i>
+                                        Save Product
+                                    </button>
+
+                                    <button type="button" class="btn btn-outline-primary w-100 mb-2" onclick="saveDraft()">
+                                        <i class="fas fa-file-alt me-2"></i>
+                                        Save as Draft
+                                    </button>
+
+                                    <button type="button" class="btn btn-outline-secondary w-100" onclick="previewProduct()">
+                                        <i class="fas fa-eye me-2"></i>
+                                        Preview Product
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function previewImage(input) {
+    const preview = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+    
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            previewImg.src = e.target.result;
+            preview.style.display = 'block';
+        };
+        
+        reader.readAsDataURL(input.files[0]);
+    } else {
+        preview.style.display = 'none';
+    }
+}
+
+function saveDraft() {
+    // Add draft functionality
+    alert('Draft functionality will be implemented');
+}
+
+function previewProduct() {
+    // Add preview functionality
+    alert('Preview functionality will be implemented');
+}
+
+// Form validation
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('.needs-validation');
+    
+    form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        } else {
+            // Show loading state
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Saving...';
+            submitBtn.disabled = true;
+        }
+        form.classList.add('was-validated');
+    });
+
+    // Auto-generate meta title from product name
+    const nameInput = document.getElementById('name');
+    const metaTitleInput = document.getElementById('metaTitle');
+    
+    nameInput.addEventListener('input', function() {
+        if (!metaTitleInput.value) {
+            metaTitleInput.value = this.value;
+        }
+    });
+
+    // Character counters
+    const metaTitle = document.getElementById('metaTitle');
+    const metaDescription = document.getElementById('metaDescription');
+    
+    function addCharacterCounter(element, maxLength) {
+        const counter = document.createElement('small');
+        counter.className = 'text-muted';
+        element.parentNode.appendChild(counter);
+        
+        function updateCounter() {
+            const length = element.value.length;
+            counter.textContent = `${length}/${maxLength} characters`;
+            counter.className = length > maxLength ? 'text-danger' : 'text-muted';
+        }
+        
+        element.addEventListener('input', updateCounter);
+        updateCounter();
+    }
+    
+    addCharacterCounter(metaTitle, 60);
+    addCharacterCounter(metaDescription, 160);
+});
+</script>
+{% endblock %}
